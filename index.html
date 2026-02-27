@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best of Luck Anjali ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#1e1e2f,#3a0ca3,#7209b7);
+    color:white;
+}
+
+.container{
+    display:flex;
+    width:500%;
+    height:100vh;
+    transition:transform 0.8s ease-in-out;
+}
+
+.section{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    animation:fadeIn 2s ease;
+}
+
+p{
+    font-size:1.2rem;
+    max-width:600px;
+    margin-bottom:30px;
+    animation:fadeIn 3s ease;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff758f;
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-10px;
+    color:#ff4d6d;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="slider">
+
+    <!-- Page 1 -->
+    <div class="section">
+        <h1>Hello Anjali ❤️</h1>
+        <p>You are one of the most amazing and hardworking people I know. 
+        I just wanted to remind you how special you are before your big day tomorrow 💕</p>
+        <button onclick="nextSlide()">Next ➜</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="section">
+        <h1>All The Best For Your Economics Exam 📚✨</h1>
+        <p>You are smart, capable and stronger than you think. 
+        Give your best tomorrow and show that exam who's boss 😎</p>
+        <button onclick="prevSlide()">⬅ Previous</button>
+        <button onclick="nextSlide()">Next ➜</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="section">
+        <h1>Be Confident & Stay Calm 💪🌸</h1>
+        <p>Don’t be nervous. Trust yourself. 
+        You’ve studied, you’ve worked hard — now just believe in yourself and shine ✨</p>
+        <button onclick="prevSlide()">⬅ Previous</button>
+        <button onclick="nextSlide()">Next ➜</button>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="section">
+        <h1>You’ve Got This! 🌟</h1>
+        <p>Go there with a smile and come back with confidence. 
+        I’m always proud of you ❤️</p>
+        <button onclick="prevSlide()">⬅ Previous</button>
+        <button onclick="nextSlide()">Next ➜</button>
+    </div>
+
+    <!-- Page 5 -->
+    <div class="section">
+        <h1>Always Proud Of You ❤️</h1>
+        <p>Once again, Best of Luck Anjali! 
+        Go ace it and make yourself proud ✨💖</p>
+        <button onclick="prevSlide()">⬅ Previous</button>
+    </div>
+
+</div>
+
+<script>
+let currentSlide = 0;
+const slider = document.getElementById("slider");
+
+function updateSlide(){
+    slider.style.transform = `translateX(-${currentSlide * 100}vw)`;
+}
+
+function nextSlide(){
+    if(currentSlide < 4){
+        currentSlide++;
+        updateSlide();
+    }
+}
+
+function prevSlide(){
+    if(currentSlide > 0){
+        currentSlide--;
+        updateSlide();
+    }
+}
+
+/* Floating Hearts Generator */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 800);
+</script>
+
+</body>
+</html>
